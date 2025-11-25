@@ -1,0 +1,8 @@
+Timestamp,EventID,EventType,SourceProcess,Target,User,Description
+2025-01-15 10:03:21,1,ProcessCreate,powershell.exe,cmd.exe,UserA,Suspicious PowerShell launch
+2025-01-15 10:03:25,2,FileWrite,powershell.exe,C:\Users\UserA\AppData\mal_drop.exe,UserA,Dropped executable
+2025-01-15 10:03:33,3,ProcessCreate,mal_drop.exe,powershell.exe,UserA,Execution of dropped file
+2025-01-15 10:03:40,4,NetworkConnect,mal_drop.exe,10.0.0.66:4444,UserA,Outgoing C2 connection
+2025-01-15 10:04:10,5,RegistryModify,mal_drop.exe,HKCU\Software\Run,UserA,Persistence attempt
+2025-01-15 10:04:55,6,ProcessCreate,cmd.exe,mal_drop.exe,UserA,Command execution by malware
+2025-01-15 10:05:22,7,FileDelete,mal_drop.exe,C:\Users\UserA\AppData\mal_drop.exe,UserA,Anti-forensic cleanup
